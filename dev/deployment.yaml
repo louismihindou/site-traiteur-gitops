@@ -12,8 +12,11 @@ spec:
       labels:
         app: site-traiteur
     spec:
+      imagePullSecrets:
+        - name: ghcr-secret
       containers:
         - name: site-traiteur
           image: ghcr.io/louismihindou/site-traiteur:latest
           ports:
             - containerPort: 3000
+
