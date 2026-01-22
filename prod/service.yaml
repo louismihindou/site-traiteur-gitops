@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: site-traiteur
+spec:
+  type: ClusterIP
+  selector:
+    app: site-traiteur
+  ports:
+    - port: 80
+      targetPort: 3000

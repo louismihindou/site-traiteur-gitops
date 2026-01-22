@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: site-traiteur
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: site-traiteur
+  template:
+    metadata:
+      labels:
+        app: site-traiteur
+    spec:
+      containers:
+        - name: site-traiteur
+          image: ghcr.io/louismihindou/site-traiteur:<TAG-STABLE>
+          ports:
+            - containerPort: 3000
